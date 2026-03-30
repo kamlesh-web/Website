@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyandeke Kamlesh | Cloud & Network Engineer</title>
+    <meta name="description" content="Portfolio of Nyandeke Kamlesh, focused on cloud, network engineering, and secure hybrid infrastructure.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+
+        function toggleAccordion(item) {
+            const isOpen = item.classList.contains('is-open');
+            const accordionItems = document.querySelectorAll('.accordion-item');
+
+            accordionItems.forEach((entry) => {
+                entry.classList.remove('is-open');
+                entry.setAttribute('aria-expanded', 'false');
+            });
+
+            if (!isOpen) {
+                item.classList.add('is-open');
+                item.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        function handleAccordionKey(event, item) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleAccordion(item);
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .heading { font-family: 'Space Grotesk', sans-serif; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #dbeafe 100%);
+        }
+        .dark .hero-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
+        }
+        .dark body {
+            background-color: #2b2d31 !important;
+            color: #f3f4f6 !important;
+        }
+        .dark .dark\:bg-zinc-950 {
+            background-color: #35383d !important;
+        }
+        .dark .dark\:bg-zinc-950\/90 {
+            background-color: rgb(43 45 49 / 0.9) !important;
+        }
+        .dark .dark\:bg-zinc-900 {
+            background-color: #41454d !important;
+        }
+        .dark .dark\:bg-black {
+            background-color: #26292e !important;
+        }
+        .dark .dark\:text-zinc-500 {
+            color: #d1d5db !important;
+        }
+        .dark .dark\:text-zinc-400 {
+            color: #e5e7eb !important;
+        }
+        .dark .dark\:text-zinc-300 {
+            color: #f3f4f6 !important;
+        }
+        .dark .dark\:border-zinc-800 {
+            border-color: #5b6470 !important;
+        }
+        .dark .dark\:border-zinc-700 {
+            border-color: #707887 !important;
+        }
+        .dark .hero-bg {
+            background: linear-gradient(135deg, #3f434a 0%, #666b74 48%, #d9dde3 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.22);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+        }
+        .timeline-line {
+            transform: translateX(-50%);
+        }
+        .timeline-dot {
+            left: 50% !important;
+            right: auto !important;
+            transform: translateX(-50%) !important;
+        }
+        .accordion-item {
+            outline: none;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            margin-top: 0;
+            transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.35s ease;
+        }
+        .accordion-item.is-open .accordion-content {
+            max-height: 32rem;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+        .accordion-item.is-open .chevron {
+            transform: rotate(180deg);
+        }
+        .article-rail {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: rgb(255 255 255 / 0.38) transparent;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+        }
+        .article-rail::-webkit-scrollbar {
+            height: 10px;
+        }
+        .article-rail::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .article-rail::-webkit-scrollbar-thumb {
+            background: rgb(255 255 255 / 0.34);
+            border-radius: 9999px;
+        }
+        .article-card {
+            scroll-snap-align: start;
+            display: block;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .article-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 42px -24px rgb(0 0 0 / 0.35);
+        }
+        .article-card:focus-visible {
+            outline: 2px solid rgb(251 191 36 / 0.95);
+            outline-offset: 4px;
+        }
+        .article-card.is-active {
+            border-color: rgb(59 130 246 / 0.42);
+            box-shadow: 0 22px 40px -24px rgb(59 130 246 / 0.38);
+        }
+        .dark .article-card:hover {
+            box-shadow: 0 24px 42px -24px rgb(0 0 0 / 0.52);
+        }
+        .article-thumb {
+            border-radius: 1.25rem;
+            object-fit: cover;
+        }
+        .news-link-input {
+            width: 100%;
+            min-height: 4.75rem;
+            resize: none;
+            border-radius: 1.5rem;
+            border: 1px solid rgb(255 255 255 / 0.18);
+            background: rgb(255 255 255 / 0.96);
+            color: #18181b;
+            padding: 0.95rem 1rem;
+        }
+        .news-link-input::placeholder {
+            color: #71717a;
+        }
+        .news-link-input:focus {
+            outline: 2px solid rgb(96 165 250 / 0.7);
+            outline-offset: 2px;
+        }
+        .dark .news-link-input {
+            background: rgb(24 24 27 / 0.94);
+            color: #f4f4f5;
+            border-color: rgb(255 255 255 / 0.1);
+        }
+        .news-link-button,
+        .news-link-button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3rem;
+            padding: 0.85rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+        }
+        .news-link-button:hover,
+        .news-link-button-secondary:hover {
+            transform: translateY(-1px);
+        }
+        .news-link-button {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #18181b;
+        }
+        .news-link-button-secondary {
+            border: 1px solid rgb(255 255 255 / 0.18);
+            background: rgb(255 255 255 / 0.12);
+            color: white;
+        }
+        .article-generated-card {
+            width: 15.4rem;
+            height: 12rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgb(228 228 231 / 0.92);
+            background: rgb(250 250 250 / 0.98);
+            padding: 1rem;
+            box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.32);
+            display: flex;
+            flex-direction: column;
+        }
+        .dark .article-generated-card {
+            border-color: rgb(63 63 70 / 0.95);
+            background: rgb(24 24 27 / 0.98);
+        }
+        .article-generated-thumb {
+            width: 100%;
+            height: 3.9rem;
+        }
+        @media (min-width: 640px) {
+            .article-generated-card {
+                width: 16.4rem;
+                height: 12.8rem;
+            }
+            .article-generated-thumb {
+                height: 4.4rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .article-generated-card {
+                width: 17.4rem;
+                height: 13.2rem;
+            }
+            .article-generated-thumb {
+                height: 4.8rem;
+            }
+        }
+        .article-nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 2.9rem;
+            height: 2.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            border: 1px solid rgb(255 255 255 / 0.18);
+            background-color: rgb(255 255 255 / 0.12);
+            color: white;
+            backdrop-filter: blur(12px);
+            transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+            z-index: 2;
+        }
+        .article-nav-button:hover:not(:disabled) {
+            background-color: rgb(255 255 255 / 0.2);
+            border-color: rgb(255 255 255 / 0.28);
+        }
+        .article-nav-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.42;
+            color: rgb(228 228 231 / 0.78);
+            background-color: rgb(113 113 122 / 0.18);
+            border-color: rgb(228 228 231 / 0.12);
+        }
+        .article-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background-color: rgb(255 255 255 / 0.28);
+            border: 0;
+            padding: 0;
+            transition: transform 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+        }
+        .article-dot:hover {
+            background-color: rgb(255 255 255 / 0.42);
+        }
+        .article-dot.is-active {
+            transform: scale(1.18);
+            background-color: rgb(251 191 36 / 0.95);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(22px);
+            filter: blur(6px);
+            transition:
+                opacity 1.00s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.75s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 1.00s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+            will-change: opacity, transform, filter;
+            transform-origin: center center;
+        }
+        .reveal-on-scroll.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+        .hero-visual-reveal {
+            transform: translateY(24px) scale(0.985);
+        }
+        .hero-visual-reveal.reveal-visible {
+            transform: translateY(0) scale(1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-on-scroll,
+            .hero-visual-reveal,
+            .reveal-on-scroll.reveal-visible,
+            .hero-visual-reveal.reveal-visible {
+                opacity: 1;
+                transform: none;
+                filter: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-200 transition-colors duration-300">
+
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-lg z-50 border-b border-zinc-200 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="heading text-xl sm:text-2xl font-semibold tracking-tighter whitespace-nowrap">Portfolio</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition">About</a>
+                <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Skills</a>
+                <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Projects</a>
+                <a href="#credentials" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Credentials</a>
+                <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition" aria-label="GitHub">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/nyandeke-kamlesh-b889a3123/" target="_blank" rel="noreferrer" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition" aria-label="Credly">
+                    <img src="Credly-icon.png" alt="award" class="w-8 h-8">
+                </a>
+                <button id="theme-toggle" class="text-2xl text-zinc-700 dark:text-zinc-300 transition-all hover:scale-110 active:scale-95" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="hamburger" class="md:hidden text-3xl text-zinc-700 dark:text-zinc-300 hover:text-blue-600 transition" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 py-8 px-6">
+            <div class="flex flex-col gap-6 text-lg font-medium text-center">
+                <a href="#about" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">About</a>
+                <a href="#skills" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Skills</a>
+                <a href="#projects" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Projects</a>
+                <a href="#credentials" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Credentials</a>
+                <a href="#contact" class="mobile-link hover:text-blue-600 dark:hover:text-blue-400">Contact</a>
+                <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer" class="text-blue-600 dark:text-blue-400 font-semibold">View All Badges <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-bg min-h-screen flex items-center pt-24 sm:pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center w-full">
+            <div class="space-y-6 sm:space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-3 bg-white dark:bg-zinc-900 px-5 py-2 rounded-3xl text-sm font-medium shadow-sm mx-auto lg:mx-0 reveal-on-scroll" style="--reveal-delay: 0ms;">
+                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                    Open to opportunities
+                </div>
+
+                <div class="space-y-3 reveal-on-scroll" style="--reveal-delay: 120ms;">
+                    <h1 class="heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter leading-none text-zinc-900 dark:text-white">
+                        Nyandeke Kamlesh
+                    </h1>
+                    <p class="text-xl sm:text-2xl md:text-3xl text-blue-600 dark:text-blue-400 font-medium">
+                        Cloud &amp; On-Premises Network Engineer
+                    </p>
+                </div>
+
+                <p class="text-base sm:text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 reveal-on-scroll" style="--reveal-delay: 220ms;">
+                    I design and support highly available, scalable, and secure hybrid network infrastructures
+                    by integrating on-premises systems with AWS cloud solutions.
+                </p>
+
+                <div class="flex flex-wrap gap-4 justify-center lg:justify-start reveal-on-scroll" style="--reveal-delay: 320ms;">
+                    <a href="#contact"
+                       class="px-6 sm:px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white transition font-semibold rounded-2xl text-base sm:text-lg inline-flex items-center gap-3">
+                        <i class="fas fa-paper-plane"></i>
+                        Get In Touch
+                    </a>
+                    <a href="Nyandeke_Kamlesh_Resume.pdf" download="Nyandeke_Kamlesh_Resume.pdf"
+                       class="px-6 sm:px-8 py-4 border border-zinc-300 dark:border-zinc-600 hover:border-blue-600 transition font-semibold rounded-2xl text-base sm:text-lg inline-flex items-center gap-3">
+                        <img src="download-icon.png" alt="Download" class="w-5 h-5">
+                        Download Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center lg:justify-end reveal-on-scroll hero-visual-reveal" style="--reveal-delay: 180ms;">
+                <div class="aspect-square w-72 sm:w-80 md:max-w-md relative">
+                    <img src="profile.jpg" alt="Nyandeke Kamlesh"
+                         class="w-full h-full rounded-full object-cover ring-8 ring-blue-500/30 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 sm:py-24 bg-white dark:bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal-on-scroll">
+            <div class="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="md:col-span-7 space-y-8">
+                    <div class="uppercase tracking-widest text-blue-600 dark:text-blue-400 text-sm font-medium">Professional Summary</div>
+                    <h2 class="heading text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">Building, supporting, and scaling hybrid on-prem networks through cloud solutions.</h2>
+                    <div class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-6">
+                        <p>I leverage cloud solutions to scale on-premise network infrastructures making them highly available, efficient and secure.</p>
+                        <p>I have hands-on experience from building secure three-tier network architectures and deploying cloud resources such as creating and managing; EC2 instances, deployment of elastic & scalable resources, 
+						hosting and managing backups in Amazon S3, optimizing costs, managing RDS databases, utilizing AZs for redundancy and more.</p>
+                        <p>Beyond technology, I bring strong interpersonal skills and maintain a professional collaborative approach in all working environments.</p>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <div class="bg-zinc-100 dark:bg-zinc-950 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-zinc-900 dark:text-white">Based in Nairobi</div>
+                                <div class="text-zinc-500 dark:text-zinc-400 text-sm">Passionate about secure, efficient infrastructure</div>
+                            </div>
+                        </div>
+                        <div class="space-y-6 text-sm">
+                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>High-availability design principles applied in lab environments</div></div>
+                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>Multiple AWS and Cisco hands-on labs published</div></div>
+                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>Full CCNA track plus CyberOps and DevNet completed</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 sm:py-24 bg-zinc-50 dark:bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 reveal-on-scroll">
+            <div class="text-center mb-16">
+                <div class="uppercase text-blue-600 dark:text-blue-400 text-sm tracking-widest">Technical Arsenal</div>
+                <h2 class="heading text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">Skills &amp; Expertise</h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                    <i class="fas fa-cloud text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
+                    <h3 class="font-semibold text-xl mb-2">Cloud Computing &amp; AWS</h3>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm">EC2, S3, IAM, cost optimization, and hybrid architecture support.</p>
+                </div>
+                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                    <i class="fas fa-network-wired text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
+                    <h3 class="font-semibold text-xl mb-2">Routing, Switching &amp; Wireless</h3>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm">CCNA-level expertise in VLANs, trunking, EtherChannel, and wireless networking.</p>
+                </div>
+                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                    <i class="fas fa-shield-alt text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
+                    <h3 class="font-semibold text-xl mb-2">Network Security &amp; CyberOps</h3>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm">ACLs, MD5 encryption, port security, VLAN trunking, and CyberOps awareness.</p>
+                </div>
+                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                    <i class="fas fa-code text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
+                    <h3 class="font-semibold text-xl mb-2">Automation &amp; Programmability</h3>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-sm">DevNet Associate, network automation basics, and repeatable Packet Tracer workflows.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-center">
+                <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer"
+                   class="inline-flex items-center justify-center gap-3 px-8 py-4 text-center bg-gradient-to-r from-amber-400 to-yellow-400 text-zinc-950 font-semibold rounded-3xl hover:scale-105 transition-all">
+                    View Skills & Badges on Credly
+                    <img src="Credly-icon.png" alt="Credly" class="w-7 h-7">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== PROJECTS SECTION ====================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-white dark:bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16 reveal-on-scroll" style="--reveal-delay: 0ms;">
+                <div class="uppercase text-blue-600 dark:text-blue-400 text-sm tracking-widest">Hands-on Labs</div>
+                <h2 class="heading text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">Featured Projects</h2>
+            </div>
+
+            <div class="space-y-20">
+
+                <!-- AWS Group -->
+                <div class="reveal-on-scroll" style="--reveal-delay: 80ms;">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fas fa-cloud text-4xl text-blue-600 dark:text-blue-400"></i>
+                        <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">AWS Projects</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <a href="https://drive.google.com/file/d/1ONx9nXqSjDHYRY3_inU6p9nQTM94i8Jt/view?usp=sharing" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-emerald-500 mb-2">AWS Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Amazon EC2 Instance</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">How to create & terminate an EC2 instance.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/1BMNL-dkmKyFSlI-V3In5sYWjH7q6i6Rs/view?usp=sharing" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-emerald-500 mb-2">AWS Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Amazon IAM</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Creating users and user-groups with proper permissions.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-emerald-500 mb-2">AWS Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Amazon S3 & Storage</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Configuring secure and scalable object storage with versioning.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CCNA Group -->
+                <div class="reveal-on-scroll" style="--reveal-delay: 140ms;">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fas fa-network-wired text-4xl text-blue-600 dark:text-blue-400"></i>
+                        <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">CCNA Projects</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <a href="https://github.com/kamlesh-web/Configuring-a-highly-available-network-using-HSRP" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-sky-500 mb-2">Cisco Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">HSRP Redundancy</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Achieving near-100% uptime with Hot Standby Router Protocol.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Repo <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-sky-500 mb-2">Cisco Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">3-Tier Enterprise Network</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">VLANs, trunking, EtherChannel and full redundancy.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Repo <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-sky-500 mb-2">Cisco Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">ACL & Port Security</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Implementing traffic control and layer 2 security.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Repo <i class="fas fa-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CyberSecurity Group -->
+                <div class="reveal-on-scroll" style="--reveal-delay: 200ms;">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fas fa-shield-alt text-4xl text-blue-600 dark:text-blue-400"></i>
+                        <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">CyberSecurity Projects</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">CyberOps Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Network Security Basics</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Implementing ACLs, MD5 authentication and port security.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">CyberOps Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Threat Detection & Monitoring</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Basic SIEM concepts and log analysis in CyberOps.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/1ge-A5XqWSQ1bnrLdjDdm-vXPyzXuaTlo/view?usp=sharing" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">Mastecard Cyber Security Job Simulation</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Phishing Email Prevention</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Design a Phishing email Simulation & Interpret Phishing Simulation results.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- DevNet Group -->
+                <div class="reveal-on-scroll" style="--reveal-delay: 260ms;">
+                    <div class="flex items-center gap-4 mb-8">
+                        <i class="fas fa-code text-4xl text-blue-600 dark:text-blue-400"></i>
+                        <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">DevNet Projects</h3>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Network Programmability Basics</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Introduction to APIs and automation concepts.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Python for Network Automation</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Writing simple scripts to interact with network devices.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+
+                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">REST API & JSON Handling</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Consuming Cisco APIs using Python requests.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="https://github.com/kamlesh-web?tab=repositories" target="_blank" rel="noreferrer" class="inline-flex items-center gap-3 text-blue-600 dark:text-blue-400 hover:underline font-medium text-lg">
+                    <span>View all labs on GitHub</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== CREDENTIALS TIMELINE ====================== -->
+    <section id="credentials" class="py-20 sm:py-24 bg-zinc-50 dark:bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-16 reveal-on-scroll" style="--reveal-delay: 0ms;">
+                <div class="uppercase text-blue-600 dark:text-blue-400 text-sm tracking-widest">Milestones</div>
+                <h2 class="heading text-4xl sm:text-5xl font-bold text-zinc-900 dark:text-white">Certificates & Education</h2>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Dotted Timeline Line -->
+                <div class="timeline-line absolute left-1/2 top-8 bottom-8 w-0.5 border-l-2 border-dashed border-zinc-300 dark:border-zinc-700"></div>
+
+                <div class="space-y-20">
+
+                    <!-- 1. Bachelor of Laws -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 120ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="w-full md:w-1/2 md:text-right pr-0 md:pr-12 pt-8">
+                            <div class="timeline-dot absolute right-[-10px] md:right-auto md:left-1/2 top-8 w-5 h-5 bg-blue-600 rounded-full border-4 border-white dark:border-zinc-900 z-20 transition-transform"></div>
+                            <span class="block text-xs font-medium text-blue-600 dark:text-blue-400">Completed: [December 2021]</span>
+                        </div>
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950 rounded-2xl flex items-center justify-center">
+                                            <img src="university-icon.png" alt="graduation" class="w-7 h-7">
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">Bachelor of Laws (LL.B)</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Institution: Kabarak University</p>
+                                        <p>Developed strong analytical thinking, research skills, and attention to detail. These skills are highly valuable in technical documentation, compliance, and problem-solving in networking and cloud environments.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+					
+					<!-- 2. CompTIA A+ -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 360ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-amber-100 dark:bg-amber-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-computer text-2xl text-yellow-600"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">CompTIA A+</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: Dion Training</p>
+                                        <p>Foundational IT support training covering troubleshooting, hardware, operating systems, and support workflows.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 md:text-left pl-0 md:pl-12 pt-8">
+                            <div class="timeline-dot absolute left-[-10px] md:left-1/2 top-8 w-5 h-5 bg-amber-600 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-amber-600 dark:text-amber-400">Completed: [September 2025]</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Amazon Cloud Practitioner Essentials -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 420ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="w-full md:w-1/2 md:text-right pr-0 md:pr-12 pt-8">
+                            <div class="timeline-dot absolute right-[-10px] md:right-auto md:left-1/2 top-8 w-5 h-5 bg-orange-500 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-orange-500 dark:text-orange-400">Completed: [March 2026]</span>
+                        </div>
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-orange-100 dark:bg-orange-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-cloud text-2xl text-orange-600"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">Amazon Cloud Practitioner Essentials</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: AWS Skill Builder</p>
+                                        <p>Introduces core cloud concepts, common AWS services, and the value of scalable infrastructure in cloud environments.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. CCNA Certification Track -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 180ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-sky-100 dark:bg-sky-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-network-wired text-2xl text-sky-700"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">CCNA Certification Track</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: Cisco Networking Academy</p>
+                                        <ul class="list-disc list-inside space-y-1">
+                                            <li>Introduction to Networks</li>
+                                            <li>Switching, Routing &amp; Wireless Essentials</li>
+                                            <li>Enterprise Networking, Security &amp; Automation</li>
+                                            <li>Cisco Certified Support Technician (Networks)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 md:text-left pl-0 md:pl-12 pt-8">
+                            <div class="timeline-dot absolute left-[-10px] md:left-1/2 top-8 w-5 h-5 bg-sky-600 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-sky-600 dark:text-sky-400">Completed: [In progress]</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. CyberOps Associate -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 240ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="w-full md:w-1/2 md:text-right pr-0 md:pr-12 pt-8">
+                            <div class="timeline-dot absolute right-[-10px] md:right-auto md:left-1/2 top-8 w-5 h-5 bg-rose-600 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-rose-600 dark:text-rose-400">Completed: [In progress]</span>
+                        </div>
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-rose-100 dark:bg-rose-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-shield-alt text-2xl text-rose-600"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">CyberOps Associate</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: Cisco</p>
+                                        <p>Focus on security monitoring, threat detection, and network security operations.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. DevNet Associate -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 300ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-violet-100 dark:bg-violet-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-code text-2xl text-violet-600"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">DevNet Associate</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: Cisco</p>
+                                        <p>Network automation, programmability, APIs, and Python scripting for infrastructure.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 md:text-left pl-0 md:pl-12 pt-8">
+                            <div class="timeline-dot absolute left-[-10px] md:left-1/2 top-8 w-5 h-5 bg-violet-600 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-violet-600 dark:text-violet-400">Completed: [In progress]</span>
+                        </div>
+                    </div>
+
+                    <!-- 7. Network Security Basics -->
+                    <div class="accordion-item group relative flex flex-col md:flex-row items-start gap-8 md:gap-12 cursor-pointer reveal-on-scroll" style="--reveal-delay: 480ms;" onclick="toggleAccordion(this)" onkeydown="handleAccordionKey(event, this)" role="button" tabindex="0" aria-expanded="false">
+                        <div class="w-full md:w-1/2 md:text-right pr-0 md:pr-12 pt-8">
+                            <div class="timeline-dot absolute right-[-10px] md:right-auto md:left-1/2 top-8 w-5 h-5 bg-emerald-600 rounded-full border-4 border-white dark:border-zinc-900 z-20"></div>
+                            <span class="block text-xs font-medium text-emerald-600 dark:text-emerald-400">Completed: [In progress]</span>
+                        </div>
+                        <div class="flex-1 w-full md:w-1/2">
+                            <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-zinc-700 p-8 card-hover">
+                                <div class="flex justify-between items-center">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-950 rounded-2xl flex items-center justify-center">
+                                            <i class="fas fa-lock text-2xl text-emerald-600"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-xl font-semibold">Network Security Basics</h3>
+                                        </div>
+                                    </div>
+                                    <i class="chevron fas fa-chevron-down text-xl text-zinc-400 transition-transform"></i>
+                                </div>
+                                <div class="accordion-content text-zinc-600 dark:text-zinc-400 text-sm">
+                                    <div class="space-y-3">
+                                        <p class="font-medium text-zinc-800 dark:text-zinc-200">Provider: Cisco Networking Academy</p>
+                                        <p>Covers foundational security concepts including common threats, protective controls, and secure network design principles.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+	
+    <section id="contact" class="py-20 sm:py-24 bg-zinc-50 dark:bg-zinc-950">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center reveal-on-scroll">
+            <h2 class="heading text-4xl sm:text-5xl font-bold mb-6 text-zinc-900 dark:text-white">Let's Build Something Secure Together</h2>
+            <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-12">Whether you are looking for a network and cloud engineer or simply want to connect, I am always happy to chat.</p>
+
+            <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 sm:p-12 border border-zinc-200 dark:border-zinc-800">
+                <a href="mailto:nyandekek@gmail.com" class="block text-2xl sm:text-2xl font-medium hover:text-blue-600 dark:hover:text-blue-400 transition mb-8 break-all">nyandekek@gmail.com</a>
+
+                <div class="flex justify-center gap-8 text-2xl sm:text-3xl">
+                    <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/nyandeke-kamlesh-b889a3123/" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="Credly"><img src="Credly-icon.png" class="w-9 h-9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-zinc-100 dark:bg-black py-12 border-t border-zinc-200 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-zinc-500">
+            &copy; 2026 Nyandeke Kamlesh &bull; Built as a static site for GitHub Pages and AWS S3<br>
+            All hands-on labs available at <a href="https://github.com/kamlesh-web" class="text-blue-600 dark:text-blue-400">github.com/kamlesh-web</a>
+        </div>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            hamburger.innerHTML = mobileMenu.classList.contains('hidden')
+                ? '<i class="fa-solid fa-bars"></i>'
+                : '<i class="fa-solid fa-xmark"></i>';
+        });
+
+        mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            });
+        });
+
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                html.classList.remove('dark');
+                themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+        }
+
+        setTheme('light');
+
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        });
+
+        function createCarouselController(carousel) {
+            const track = carousel.querySelector('[data-carousel-track]');
+            const prevButton = carousel.querySelector('[data-carousel-prev]');
+            const nextButton = carousel.querySelector('[data-carousel-next]');
+            const dotsContainer = carousel.querySelector('[data-carousel-dots]');
+            let slides = [];
+            let dots = [];
+            let activeIndex = 0;
+            let scrollFrame = null;
+
+            if (!track || !prevButton || !nextButton || !dotsContainer) {
+                return null;
+            }
+
+            function syncSlides() {
+                slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
+                return slides;
+            }
+
+            function getSlideOffsets() {
+                return slides.map((slide) => slide.offsetLeft);
+            }
+
+            function getClosestIndex() {
+                if (!slides.length) {
+                    return 0;
+                }
+
+                const slideOffsets = getSlideOffsets();
+                const currentScroll = track.scrollLeft;
+
+                return slideOffsets.reduce((closestIndex, offset, index) => {
+                    const closestOffset = slideOffsets[closestIndex];
+                    return Math.abs(offset - currentScroll) < Math.abs(closestOffset - currentScroll)
+                        ? index
+                        : closestIndex;
+                }, 0);
+            }
+
+            function updateCarousel(index = getClosestIndex()) {
+                if (!slides.length) {
+                    activeIndex = 0;
+                    prevButton.disabled = true;
+                    nextButton.disabled = true;
+                    dotsContainer.innerHTML = '';
+                    return;
+                }
+
+                activeIndex = Math.max(0, Math.min(index, slides.length - 1));
+
+                slides.forEach((slide, slideIndex) => {
+                    slide.classList.toggle('is-active', slideIndex === activeIndex);
+                });
+
+                dots.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === activeIndex;
+                    dot.classList.toggle('is-active', isActive);
+                    dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+
+                prevButton.disabled = activeIndex === 0;
+                nextButton.disabled = activeIndex === slides.length - 1;
+            }
+
+            function scrollToSlide(index) {
+                if (!slides.length) {
+                    return;
+                }
+
+                const clampedIndex = Math.max(0, Math.min(index, slides.length - 1));
+                const slideOffsets = getSlideOffsets();
+
+                track.scrollTo({
+                    left: slideOffsets[clampedIndex],
+                    behavior: 'smooth'
+                });
+
+                updateCarousel(clampedIndex);
+            }
+
+            function rebuildDots() {
+                dotsContainer.innerHTML = '';
+                dots = [];
+
+                slides.forEach((slide, index) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'article-dot';
+                    dot.setAttribute('aria-label', `Go to article ${index + 1}`);
+                    dot.addEventListener('click', () => {
+                        scrollToSlide(index);
+                    });
+                    dotsContainer.appendChild(dot);
+                    dots.push(dot);
+                });
+            }
+
+            function refreshSlides(index = activeIndex) {
+                syncSlides();
+                rebuildDots();
+
+                if (!slides.length) {
+                    updateCarousel(0);
+                    return;
+                }
+
+                const clampedIndex = Math.max(0, Math.min(index, slides.length - 1));
+                track.scrollLeft = getSlideOffsets()[clampedIndex] ?? 0;
+                updateCarousel(clampedIndex);
+            }
+
+            prevButton.addEventListener('click', () => {
+                scrollToSlide(activeIndex - 1);
+            });
+
+            nextButton.addEventListener('click', () => {
+                scrollToSlide(activeIndex + 1);
+            });
+
+            track.addEventListener('scroll', () => {
+                if (scrollFrame) {
+                    cancelAnimationFrame(scrollFrame);
+                }
+
+                scrollFrame = requestAnimationFrame(() => {
+                    updateCarousel();
+                    scrollFrame = null;
+                });
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                updateCarousel();
+            });
+
+            refreshSlides(0);
+
+            return {
+                refreshSlides,
+                scrollToSlide
+            };
+        }
+
+        function normalizeNewsUrl(value) {
+            const trimmed = value.trim();
+
+            if (!trimmed) {
+                return null;
+            }
+
+            const normalizedValue = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+
+            try {
+                const parsedUrl = new URL(normalizedValue);
+                return ['http:', 'https:'].includes(parsedUrl.protocol) ? parsedUrl.toString() : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function formatSourceName(url) {
+            return url.hostname.replace(/^www\./i, '');
+        }
+
+        function formatNewsDate(dateValue) {
+            return new Date(dateValue).toLocaleDateString('en-US', {
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+
+        function formatTitleFromUrl(url) {
+            const pathSegments = url.pathname
+                .split('/')
+                .filter(Boolean)
+                .reverse();
+
+            const candidate = pathSegments.find((segment) => segment.length > 2 && !segment.includes('.'));
+
+            if (!candidate) {
+                return `Latest from ${formatSourceName(url)}`;
+            }
+
+            const cleanedTitle = candidate
+                .replace(/\.[a-z0-9]+$/i, '')
+                .replace(/[-_]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/\b\w/g, (char) => char.toUpperCase());
+
+            return cleanedTitle.length > 58
+                ? `${cleanedTitle.slice(0, 55).trim()}...`
+                : cleanedTitle;
+        }
+
+        function getNewsThumbnailUrl(url) {
+            return `https://image.thum.io/get/allowJPG/width/720/crop/360/noanimate/?url=${encodeURIComponent(url)}`;
+        }
+
+        function getFaviconUrl(url) {
+            return `https://www.google.com/s2/favicons?sz=128&domain_url=${encodeURIComponent(url)}`;
+        }
+
+        function sanitizeNewsItems(items) {
+            return items
+                .map((item) => {
+                    const normalizedUrl = normalizeNewsUrl(item.url || '');
+
+                    if (!normalizedUrl) {
+                        return null;
+                    }
+
+                    return {
+                        url: normalizedUrl,
+                        title: item.title || '',
+                        summary: item.summary || '',
+                        addedAt: item.addedAt || new Date().toISOString()
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        const defaultNewsItems = sanitizeNewsItems([
+            {
+                url: 'https://blogs.cisco.com/networking',
+                title: 'Cisco Networking Updates',
+                summary: 'Open the latest networking stories from Cisco.'
+            },
+            {
+                url: 'https://aws.amazon.com/blogs/security/',
+                title: 'AWS Security Blog',
+                summary: 'Jump into current cloud security articles from AWS.'
+            },
+            {
+                url: 'https://www.sans.org/blog/',
+                title: 'SANS Security Insights',
+                summary: 'Browse security analysis and practical cyber guidance.'
+            },
+            {
+                url: 'https://www.redhat.com/en/topics/automation',
+                title: 'Automation Ideas',
+                summary: 'Explore automation concepts and operations workflows.'
+            }
+        ]);
+
+        const articleCarousels = Array.from(document.querySelectorAll('[data-carousel]'));
+        const carouselControllers = new Map();
+
+        articleCarousels.forEach((carousel) => {
+            const controller = createCarouselController(carousel);
+
+            if (controller) {
+                carouselControllers.set(carousel, controller);
+            }
+        });
+
+        const newsCarousel = articleCarousels[0] || null;
+        const newsController = newsCarousel ? carouselControllers.get(newsCarousel) : null;
+        const newsTrack = newsCarousel ? newsCarousel.querySelector('[data-carousel-track]') : null;
+        const newsInput = document.getElementById('news-link-input');
+        const newsAddButton = document.getElementById('news-add-button');
+        const newsResetButton = document.getElementById('news-reset-button');
+        const newsFeedback = document.getElementById('news-link-feedback');
+        const newsStorageKey = 'portfolio-news-links-v1';
+        const accentClasses = [
+            'text-emerald-600 dark:text-emerald-400',
+            'text-sky-600 dark:text-sky-400',
+            'text-amber-600 dark:text-amber-400',
+            'text-violet-600 dark:text-violet-400'
+        ];
+
+        function setNewsFeedback(message) {
+            if (newsFeedback) {
+                newsFeedback.textContent = message;
+            }
+        }
+
+        function saveNewsItems(items) {
+            try {
+                localStorage.setItem(newsStorageKey, JSON.stringify(items));
+            } catch {
+                setNewsFeedback('Links were added, but this browser could not save them locally.');
+            }
+        }
+
+        function loadNewsItems() {
+            try {
+                const storedItems = localStorage.getItem(newsStorageKey);
+
+                if (!storedItems) {
+                    return defaultNewsItems;
+                }
+
+                const parsedItems = JSON.parse(storedItems);
+                const sanitizedItems = Array.isArray(parsedItems) ? sanitizeNewsItems(parsedItems) : [];
+
+                return sanitizedItems.length ? sanitizedItems : defaultNewsItems;
+            } catch {
+                return defaultNewsItems;
+            }
+        }
+
+        function createNewsSlide(item, index) {
+            const parsedUrl = new URL(item.url);
+            const sourceName = formatSourceName(parsedUrl);
+            const accentClass = accentClasses[index % accentClasses.length];
+            const link = document.createElement('a');
+            const thumb = document.createElement('img');
+            const metaRow = document.createElement('div');
+            const typeLabel = document.createElement('span');
+            const dateLabel = document.createElement('span');
+            const title = document.createElement('h4');
+            const summary = document.createElement('p');
+            const footer = document.createElement('div');
+            const source = document.createElement('span');
+            const action = document.createElement('span');
+
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noreferrer noopener';
+            link.className = 'article-card article-generated-card';
+            link.dataset.carouselSlide = '';
+            link.setAttribute('aria-label', `Open article from ${sourceName}`);
+
+            thumb.src = getNewsThumbnailUrl(item.url);
+            thumb.alt = `${sourceName} thumbnail preview`;
+            thumb.className = 'article-thumb article-generated-thumb';
+            thumb.loading = 'lazy';
+            thumb.addEventListener('error', () => {
+                if (thumb.dataset.fallbackApplied === 'favicon') {
+                    thumb.onerror = null;
+                    thumb.src = 'network-cables.jpg';
+                    thumb.classList.remove('object-contain', 'p-4', 'bg-zinc-100', 'dark:bg-zinc-800');
+                    return;
+                }
+
+                thumb.dataset.fallbackApplied = 'favicon';
+                thumb.src = getFaviconUrl(item.url);
+                thumb.classList.add('object-contain', 'p-4', 'bg-zinc-100', 'dark:bg-zinc-800');
+            });
+
+            metaRow.className = 'mt-3 flex items-center justify-between gap-3 text-[11px] sm:text-xs uppercase tracking-[0.16em]';
+            typeLabel.className = accentClass;
+            typeLabel.textContent = 'Live Link';
+            dateLabel.className = 'text-zinc-500 dark:text-zinc-400';
+            dateLabel.textContent = formatNewsDate(item.addedAt);
+            metaRow.append(typeLabel, dateLabel);
+
+            title.className = 'heading mt-2 text-base sm:text-lg font-semibold leading-tight text-zinc-900 dark:text-white';
+            title.textContent = item.title || formatTitleFromUrl(parsedUrl);
+
+            summary.className = 'mt-2 text-[13px] sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400';
+            summary.textContent = item.summary || `Open this story from ${sourceName}.`;
+
+            footer.className = 'mt-auto flex items-center justify-between gap-3 pt-3 text-[11px] sm:text-xs uppercase tracking-[0.16em]';
+            source.className = 'text-zinc-500 dark:text-zinc-400 truncate';
+            source.textContent = sourceName;
+            action.className = 'text-blue-600 dark:text-blue-400';
+            action.textContent = 'Open site';
+            footer.append(source, action);
+
+            link.append(thumb, metaRow, title, summary, footer);
+            return link;
+        }
+
+        function renderNewsItems(items, preferredIndex = 0) {
+            if (!newsTrack) {
+                return;
+            }
+
+            newsTrack.innerHTML = '';
+
+            items.forEach((item, index) => {
+                newsTrack.appendChild(createNewsSlide(item, index));
+            });
+
+            newsController?.refreshSlides(preferredIndex);
+        }
+
+        let newsItems = loadNewsItems();
+        renderNewsItems(newsItems, 0);
+
+        if (newsAddButton && newsInput) {
+            newsAddButton.addEventListener('click', () => {
+                const candidates = newsInput.value
+                    .split(/\r?\n+/)
+                    .map((value) => value.trim())
+                    .filter(Boolean);
+
+                if (!candidates.length) {
+                    setNewsFeedback('Paste at least one URL to create a news tile.');
+                    return;
+                }
+
+                const existingUrls = new Set(newsItems.map((item) => item.url));
+                const addedItems = [];
+                let invalidCount = 0;
+                let duplicateCount = 0;
+
+                candidates.forEach((candidate) => {
+                    const normalizedUrl = normalizeNewsUrl(candidate);
+
+                    if (!normalizedUrl) {
+                        invalidCount += 1;
+                        return;
+                    }
+
+                    if (existingUrls.has(normalizedUrl)) {
+                        duplicateCount += 1;
+                        return;
+                    }
+
+                    existingUrls.add(normalizedUrl);
+                    addedItems.push({
+                        url: normalizedUrl,
+                        addedAt: new Date().toISOString()
+                    });
+                });
+
+                if (!addedItems.length) {
+                    setNewsFeedback(invalidCount
+                        ? 'Those links could not be added. Check the URLs and try again.'
+                        : 'Those links are already in the news rail.');
+                    return;
+                }
+
+                const startIndex = newsItems.length;
+                newsItems = [...newsItems, ...addedItems];
+                saveNewsItems(newsItems);
+                renderNewsItems(newsItems, startIndex);
+                newsController?.scrollToSlide(startIndex);
+                newsInput.value = '';
+
+                const feedbackParts = [`Added ${addedItems.length} link${addedItems.length === 1 ? '' : 's'}.`];
+
+                if (duplicateCount) {
+                    feedbackParts.push(`Skipped ${duplicateCount} duplicate${duplicateCount === 1 ? '' : 's'}.`);
+                }
+
+                if (invalidCount) {
+                    feedbackParts.push(`Skipped ${invalidCount} invalid URL${invalidCount === 1 ? '' : 's'}.`);
+                }
+
+                setNewsFeedback(feedbackParts.join(' '));
+            });
+        }
+
+        if (newsResetButton) {
+            newsResetButton.addEventListener('click', () => {
+                newsItems = [...defaultNewsItems];
+
+                try {
+                    localStorage.removeItem(newsStorageKey);
+                } catch {
+                    // Ignore storage cleanup failures and continue with the reset.
+                }
+
+                renderNewsItems(newsItems, 0);
+                setNewsFeedback('News links were reset to the starter set.');
+            });
+        }
+
+        const revealElements = document.querySelectorAll('.reveal-on-scroll');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+            revealElements.forEach((element) => {
+                element.classList.add('reveal-visible');
+            });
+        } else {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                    } else {
+                        entry.target.classList.remove('reveal-visible');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -4% 0px'
+            });
+
+            revealElements.forEach((element) => {
+                revealObserver.observe(element);
+            });
+        }
+    </script>
+</body>
+</html>
