@@ -40,10 +40,48 @@
         .heading { font-family: 'Space Grotesk', sans-serif; }
 
         .hero-bg {
-            background: linear-gradient(135deg, #f8fafc 0%, #dbeafe 100%);
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background-color: #eef4ff;
+            background-image:
+                radial-gradient(circle at 14% 18%, rgb(56 189 248 / 0.34), transparent 28%),
+                radial-gradient(circle at 82% 16%, rgb(251 191 36 / 0.28), transparent 24%),
+                linear-gradient(120deg, rgb(255 255 255 / 0.94), rgb(226 238 255 / 0.9)),
+                url('network-cables.jpg');
+            background-position: center;
+            background-size: auto, auto, auto, cover;
         }
-        .dark .hero-bg {
-            background: linear-gradient(135deg, #0f172a 0%, #1f2937 100%);
+        .hero-bg::before,
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .hero-bg::before {
+            background:
+                linear-gradient(135deg, rgb(255 255 255 / 0.82) 0%, rgb(255 255 255 / 0.28) 46%, rgb(14 165 233 / 0.12) 100%),
+                linear-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgb(255 255 255 / 0.18) 1px, transparent 1px);
+            background-size: auto, 38px 38px, 38px 38px;
+            opacity: 0.9;
+            z-index: 0;
+        }
+        .hero-bg::after {
+            inset: auto;
+            right: -8rem;
+            bottom: -10rem;
+            width: 30rem;
+            height: 30rem;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgb(37 99 235 / 0.26) 0%, rgb(37 99 235 / 0) 70%);
+            filter: blur(14px);
+            z-index: 0;
+        }
+        .hero-bg > div {
+            position: relative;
+            z-index: 1;
         }
         .dark body {
             background-color: #2b2d31 !important;
@@ -77,7 +115,23 @@
             border-color: #707887 !important;
         }
         .dark .hero-bg {
-            background: linear-gradient(135deg, #3f434a 0%, #666b74 48%, #d9dde3 100%);
+            background-color: #090f1f;
+            background-image:
+                radial-gradient(circle at 16% 18%, rgb(59 130 246 / 0.32), transparent 28%),
+                radial-gradient(circle at 80% 20%, rgb(249 115 22 / 0.2), transparent 22%),
+                linear-gradient(120deg, rgb(8 15 34 / 0.92), rgb(14 23 42 / 0.86)),
+                url('network-cables.jpg');
+        }
+        .dark .hero-bg::before {
+            background:
+                linear-gradient(135deg, rgb(2 6 23 / 0.68) 0%, rgb(15 23 42 / 0.56) 48%, rgb(59 130 246 / 0.16) 100%),
+                linear-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgb(255 255 255 / 0.08) 1px, transparent 1px);
+            background-size: auto, 38px 38px, 38px 38px;
+            opacity: 1;
+        }
+        .dark .hero-bg::after {
+            background: radial-gradient(circle, rgb(249 115 22 / 0.18) 0%, rgb(249 115 22 / 0) 70%);
         }
 
         .card-hover {
@@ -89,6 +143,89 @@
         }
         .dark .card-hover:hover {
             box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+        }
+        .about-art {
+            position: relative;
+            padding: 0;
+        }
+        .about-art::before {
+            display: none;
+        }
+        .dark .about-art {
+            background: transparent;
+        }
+        .dark .about-art::before {
+            display: none;
+        }
+        .about-architecture-shell {
+            padding: 0;
+        }
+        .dark .about-architecture-shell {
+            background: transparent;
+        }
+        .about-architecture-svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .skill-card-trigger {
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-align: left;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            appearance: none;
+        }
+        .skill-card-trigger:focus-visible {
+            outline: 2px solid rgb(245 158 11 / 0.9);
+            outline-offset: 6px;
+        }
+        .credly-cta {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .credly-cta.is-nudged {
+            animation: credlyNudge 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow:
+                0 22px 34px -24px rgb(245 158 11 / 0.7),
+                0 0 0 8px rgb(251 191 36 / 0.16);
+        }
+        .dark .credly-cta.is-nudged {
+            box-shadow:
+                0 22px 34px -24px rgb(251 191 36 / 0.62),
+                0 0 0 8px rgb(245 158 11 / 0.14);
+        }
+        @keyframes credlyNudge {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            28% {
+                transform: translateY(-4px) scale(1.04);
+            }
+            58% {
+                transform: translateY(0) scale(0.99);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+        .contact-icon-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.25rem;
+            height: 3.25rem;
+            border-radius: 9999px;
+            transition: transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+        }
+        .contact-icon-link:hover {
+            transform: translateY(-3px);
+            background-color: rgb(59 130 246 / 0.08);
+        }
+        .gmail-icon {
+            width: 2.2rem;
+            height: 2.2rem;
         }
         .timeline-line {
             left: 1.25rem !important;
@@ -350,6 +487,11 @@
                 transform: translateY(20px) scale(0.99);
             }
         }
+        @media (max-width: 639px) {
+            .about-art {
+                padding: 0;
+            }
+        }
         @media (min-width: 768px) {
             .timeline-line {
                 left: 50% !important;
@@ -468,11 +610,11 @@
     </section>
 
     <section id="about" class="py-20 sm:py-24 bg-white dark:bg-zinc-900">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal-on-scroll">
-            <div class="grid md:grid-cols-12 gap-12 lg:gap-16 items-center">
-                <div class="md:col-span-7 space-y-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 reveal-on-scroll">
+            <div class="grid md:grid-cols-12 gap-10 lg:gap-14 items-center">
+                <div class="md:col-span-5 space-y-8">
                     <div class="uppercase tracking-widest text-blue-600 dark:text-blue-400 text-sm font-medium">Professional Summary</div>
-                    <h2 class="heading text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">Building, supporting, and scaling hybrid on-prem networks through cloud solutions.</h2>
+                    <h2 class="heading text-4xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">Building & supporting on-prem networks through cloud solutions.</h2>
                     <div class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-6">
                         <p>I leverage cloud solutions to scale on-premise network infrastructures making them highly available, efficient and secure.</p>
                         <p>I have hands-on experience from building secure three-tier network architectures and deploying cloud resources such as creating and managing; EC2 instances, deployment of elastic & scalable resources, 
@@ -480,21 +622,10 @@
                         <p>Beyond technology, I bring strong interpersonal skills and maintain a professional collaborative approach in all working environments.</p>
                     </div>
                 </div>
-                <div class="md:col-span-5">
-                    <div class="bg-zinc-100 dark:bg-zinc-950 p-8 rounded-3xl border border-zinc-200 dark:border-zinc-800">
-                        <div class="flex items-center gap-4 mb-8">
-                            <div class="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <div>
-                                <div class="font-semibold text-zinc-900 dark:text-white">Based in Nairobi</div>
-                                <div class="text-zinc-500 dark:text-zinc-400 text-sm">Passionate about secure, efficient infrastructure</div>
-                            </div>
-                        </div>
-                        <div class="space-y-6 text-sm">
-                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>High-availability design principles applied in lab environments</div></div>
-                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>Multiple AWS and Cisco hands-on labs published</div></div>
-                            <div class="flex gap-4"><i class="fas fa-check-circle text-green-500 mt-1"></i><div>Full CCNA track plus CyberOps and DevNet completed</div></div>
+                <div class="md:col-span-7">
+                    <div class="about-art">
+                        <div class="about-architecture-shell">
+                            <img src="aws-hybrid-diagram.png" alt="AWS hybrid architecture diagram" class="about-architecture-svg">
                         </div>
                     </div>
                 </div>
@@ -510,31 +641,31 @@
             </div>
 
             <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
-                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                <button type="button" data-credly-hint-trigger aria-controls="credly-skills-link" aria-label="Highlight the Credly skills button for cloud computing and AWS" class="skill-card-trigger bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
                     <i class="fas fa-cloud text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
                     <h3 class="font-semibold text-xl mb-2">Cloud Computing &amp; AWS</h3>
                     <p class="text-zinc-600 dark:text-zinc-400 text-sm">EC2, S3, IAM, cost optimization, and hybrid architecture support.</p>
-                </div>
-                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                </button>
+                <button type="button" data-credly-hint-trigger aria-controls="credly-skills-link" aria-label="Highlight the Credly skills button for routing, switching, and wireless" class="skill-card-trigger bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
                     <i class="fas fa-network-wired text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
                     <h3 class="font-semibold text-xl mb-2">Routing, Switching &amp; Wireless</h3>
                     <p class="text-zinc-600 dark:text-zinc-400 text-sm">CCNA-level expertise in VLANs, trunking, EtherChannel, and wireless networking.</p>
-                </div>
-                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                </button>
+                <button type="button" data-credly-hint-trigger aria-controls="credly-skills-link" aria-label="Highlight the Credly skills button for network security and CyberOps" class="skill-card-trigger bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
                     <i class="fas fa-shield-alt text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
                     <h3 class="font-semibold text-xl mb-2">Network Security &amp; CyberOps</h3>
                     <p class="text-zinc-600 dark:text-zinc-400 text-sm">ACLs, MD5 encryption, port security, VLAN trunking, and CyberOps awareness.</p>
-                </div>
-                <div class="bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
+                </button>
+                <button type="button" data-credly-hint-trigger aria-controls="credly-skills-link" aria-label="Highlight the Credly skills button for automation and programmability" class="skill-card-trigger bg-white dark:bg-zinc-900 p-8 rounded-3xl card-hover border border-zinc-200 dark:border-zinc-800">
                     <i class="fas fa-code text-4xl text-blue-600 dark:text-blue-400 mb-6"></i>
                     <h3 class="font-semibold text-xl mb-2">Automation &amp; Programmability</h3>
                     <p class="text-zinc-600 dark:text-zinc-400 text-sm">DevNet Associate, network automation basics, and repeatable Packet Tracer workflows.</p>
-                </div>
+                </button>
             </div>
 
             <div class="mt-12 flex justify-center">
-                <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer"
-                   class="inline-flex items-center justify-center gap-3 px-8 py-4 text-center bg-gradient-to-r from-amber-400 to-yellow-400 text-zinc-950 font-semibold rounded-3xl hover:scale-105 transition-all">
+                <a id="credly-skills-link" href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer"
+                   class="credly-cta inline-flex items-center justify-center gap-3 px-8 py-4 text-center bg-gradient-to-r from-amber-400 to-yellow-400 text-zinc-950 font-semibold rounded-3xl hover:scale-105 transition-all">
                     View Skills & Badges on Credly
                     <img src="Credly-icon.png" alt="Credly" class="w-7 h-7">
                     <i class="fas fa-arrow-right"></i>
@@ -620,26 +751,28 @@
                         <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">CyberSecurity Projects</h3>
                     </div>
                     <div class="grid md:grid-cols-3 gap-8">
-                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+					
+						<a href="https://drive.google.com/file/d/1ge-A5XqWSQ1bnrLdjDdm-vXPyzXuaTlo/view?usp=sharing" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                            <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">Mastecard Cyber Security Job Simulation</div>
+                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Phishing Email Prevention</div>
+                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Design a Phishing email Simulation & Interpret Phishing Simulation results.</div>
+                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
+                        </a>
+						
+                        <a href="https://kamlesh-web.github.io/Product-launch-soon-html-page/" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
                             <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">CyberOps Lab</div>
                             <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Network Security Basics</div>
                             <div class="text-zinc-600 dark:text-zinc-400 text-sm">Implementing ACLs, MD5 authentication and port security.</div>
                             <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
                         </a>
 
-                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                        <a href="https://kamlesh-web.github.io/Product-launch-soon-html-page/" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
                             <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">CyberOps Lab</div>
                             <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Threat Detection & Monitoring</div>
                             <div class="text-zinc-600 dark:text-zinc-400 text-sm">Basic SIEM concepts and log analysis in CyberOps.</div>
                             <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
                         </a>
 
-                        <a href="https://drive.google.com/file/d/1ge-A5XqWSQ1bnrLdjDdm-vXPyzXuaTlo/view?usp=sharing" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
-                            <div class="text-xs uppercase tracking-widest text-rose-500 mb-2">Mastecard Cyber Security Job Simulation</div>
-                            <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Phishing Email Prevention</div>
-                            <div class="text-zinc-600 dark:text-zinc-400 text-sm">Design a Phishing email Simulation & Interpret Phishing Simulation results.</div>
-                            <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
-                        </a>
                     </div>
                 </div>
 
@@ -650,21 +783,21 @@
                         <h3 class="heading text-3xl font-bold text-zinc-900 dark:text-white">DevNet Projects</h3>
                     </div>
                     <div class="grid md:grid-cols-3 gap-8">
-                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                        <a href="https://kamlesh-web.github.io/Product-launch-soon-html-page/" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
                             <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
                             <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Network Programmability Basics</div>
                             <div class="text-zinc-600 dark:text-zinc-400 text-sm">Introduction to APIs and automation concepts.</div>
                             <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
                         </a>
 
-                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                        <a href="https://kamlesh-web.github.io/Product-launch-soon-html-page/" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
                             <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
                             <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">Python for Network Automation</div>
                             <div class="text-zinc-600 dark:text-zinc-400 text-sm">Writing simple scripts to interact with network devices.</div>
                             <div class="mt-8 text-xs flex items-center gap-2 text-blue-600 dark:text-blue-400">View Lab <i class="fas fa-arrow-right"></i></div>
                         </a>
 
-                        <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
+                        <a href="https://kamlesh-web.github.io/Product-launch-soon-html-page/" target="_blank" rel="noreferrer" class="block bg-zinc-50 dark:bg-zinc-950 rounded-3xl p-8 card-hover border border-zinc-200 dark:border-zinc-800">
                             <div class="text-xs uppercase tracking-widest text-violet-500 mb-2">DevNet Lab</div>
                             <div class="font-semibold text-2xl mb-4 text-zinc-900 dark:text-white">REST API & JSON Handling</div>
                             <div class="text-zinc-600 dark:text-zinc-400 text-sm">Consuming Cisco APIs using Python requests.</div>
@@ -912,12 +1045,20 @@
             <p class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-12">Whether you are looking for a network and cloud engineer or simply want to connect, I am always happy to chat.</p>
 
             <div class="bg-white dark:bg-zinc-900 rounded-3xl p-8 sm:p-12 border border-zinc-200 dark:border-zinc-800">
-                <a href="mailto:nyandekek@gmail.com" class="block text-2xl sm:text-2xl font-medium hover:text-blue-600 dark:hover:text-blue-400 transition mb-8 break-all">nyandekek@gmail.com</a>
-
-                <div class="flex justify-center gap-8 text-2xl sm:text-3xl">
-                    <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/nyandeke-kamlesh-b889a3123/" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400" aria-label="Credly"><img src="Credly-icon.png" class="w-9 h-9">
+                <div class="flex justify-center items-center gap-5 sm:gap-6 text-2xl sm:text-3xl">
+                    <a href="https://github.com/kamlesh-web" target="_blank" rel="noreferrer" class="contact-icon-link hover:text-blue-600 dark:hover:text-blue-400" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/nyandeke-kamlesh-b889a3123/" target="_blank" rel="noreferrer" class="contact-icon-link hover:text-blue-600 dark:hover:text-blue-400" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.credly.com/users/kamlesh-nyandeke.aeefd53c" target="_blank" rel="noreferrer" class="contact-icon-link hover:text-blue-600 dark:hover:text-blue-400" aria-label="Credly">
+                        <img src="Credly-icon.png" alt="Credly" class="w-9 h-9">
+                    </a>
+                    <a href="mailto:nyandekek@gmail.com" class="contact-icon-link hover:text-blue-600 dark:hover:text-blue-400" aria-label="Send an email with Gmail" title="nyandekek@gmail.com">
+                        <svg viewBox="0 0 48 48" class="google-icon" aria-hidden="true">
+                            <path fill="#EA4335" d="M8 14.5v19.75h5.25V20.38L24 28.13l10.75-7.75v13.87H40V14.5L24 26z"></path>
+                            <path fill="#4285F4" d="M34.75 34.25H40V14.5l-5.25 3.78z"></path>
+                            <path fill="#34A853" d="M8 34.25h5.25V18.28L8 14.5z"></path>
+                            <path fill="#FBBC04" d="M8 14.5L24 26l16-11.5V13a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2z"></path>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </div>
@@ -935,7 +1076,10 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileLinks = document.querySelectorAll('.mobile-link');
         const themeToggle = document.getElementById('theme-toggle');
+        const credlySkillsLink = document.getElementById('credly-skills-link');
+        const skillCredlyTriggers = document.querySelectorAll('[data-credly-hint-trigger]');
         const html = document.documentElement;
+        let credlyNudgeTimer = null;
 
         hamburger.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
@@ -969,6 +1113,29 @@
             } else {
                 setTheme('dark');
             }
+        });
+
+        function nudgeCredlyCta() {
+            if (!credlySkillsLink) {
+                return;
+            }
+
+            credlySkillsLink.classList.remove('is-nudged');
+            void credlySkillsLink.offsetWidth;
+            credlySkillsLink.classList.add('is-nudged');
+            credlySkillsLink.focus({ preventScroll: true });
+
+            if (credlyNudgeTimer) {
+                window.clearTimeout(credlyNudgeTimer);
+            }
+
+            credlyNudgeTimer = window.setTimeout(() => {
+                credlySkillsLink.classList.remove('is-nudged');
+            }, 950);
+        }
+
+        skillCredlyTriggers.forEach((trigger) => {
+            trigger.addEventListener('click', nudgeCredlyCta);
         });
 
         function createCarouselController(carousel) {
